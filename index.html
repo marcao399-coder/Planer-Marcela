@@ -2826,13 +2826,13 @@
       showLoading(false);
     }
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        bootWithUser(user);
-      } else {
-        onLoggedOut();
-      }
-    });
+  document.getElementById("loginBtn").onclick = () => {
+   if (document.getElementById("loginPass").value === "Picollina01") {
+     hideLoginScreen();
+     document.getElementById("app").classList.remove("hidden");
+     updatePeriodLabel(); updateHalfToggle(); applyPrivacy(); renderAll();
+   } else { showLoginError("Senha incorreta."); }
+ };
 
     /* =====================================================================
        🏁 INICIALIZAÇÃO
